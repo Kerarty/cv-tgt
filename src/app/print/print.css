@@ -1,0 +1,188 @@
+/* Print sheet: light, two pages A4, one column text. A recruiter prints this,
+   so it has to read as a document, not as a screenshot of an editor. */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+html,
+body {
+  background: #fff !important;
+  color: #14181d !important;
+  font-family: 'Onest', 'Segoe UI', system-ui, sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.42;
+  overflow: visible !important;
+  height: auto !important;
+}
+
+.sheet {
+  max-width: 182mm;
+  margin: 0 auto;
+}
+
+.sheet h1 {
+  font-size: 19pt;
+  letter-spacing: -0.4pt;
+  margin: 0 0 2pt;
+  color: #0b0d10;
+}
+
+.sheet h2 {
+  font-size: 9.2pt;
+  text-transform: uppercase;
+  letter-spacing: 0.6pt;
+  color: #55636f;
+  border-bottom: 0.6pt solid #c9d2da;
+  padding-bottom: 2pt;
+  margin: 11pt 0 5pt;
+}
+
+.sheet h3 {
+  font-size: 10.4pt;
+  margin: 0 0 2pt;
+  color: #0b0d10;
+}
+
+.sheet h4 {
+  font-size: 8.6pt;
+  text-transform: uppercase;
+  letter-spacing: 0.4pt;
+  color: #55636f;
+  margin: 7pt 0 3pt;
+}
+
+.head {
+  border-bottom: 1.4pt solid #0b0d10;
+  padding-bottom: 5pt;
+  margin-bottom: 4pt;
+}
+
+.role {
+  font-size: 10.2pt;
+  font-weight: 600;
+  color: #8a5f18;
+  margin: 0 0 3pt;
+}
+
+.meta {
+  font-size: 8.6pt;
+  color: #55636f;
+  margin: 0;
+}
+
+.meta a {
+  color: #14181d;
+  text-decoration: none;
+}
+
+.sheet section {
+  margin-bottom: 4pt;
+}
+
+.sheet p {
+  margin: 0 0 3.5pt;
+}
+
+.sheet ul {
+  margin: 0 0 4pt;
+  padding-left: 11pt;
+  list-style: disc;
+}
+
+.sheet li {
+  margin-bottom: 2pt;
+}
+
+.note {
+  font-size: 8.6pt;
+  color: #45525e;
+  border-left: 1.4pt solid #d8a24a;
+  padding-left: 6pt;
+  margin-top: 4pt !important;
+}
+
+.proj {
+  margin-bottom: 6pt;
+  padding-bottom: 5pt;
+  border-bottom: 0.4pt solid #e2e7ec;
+  break-inside: avoid;
+}
+
+.proj:last-child {
+  border-bottom: 0;
+}
+
+.kind {
+  font-size: 8.2pt;
+  font-weight: 400;
+  color: #6b7885;
+}
+
+.fact {
+  font-size: 8.8pt;
+  color: #2b3540;
+}
+
+.stack {
+  font-size: 8pt;
+  color: #6b7885;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  margin-bottom: 1pt !important;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm;
+}
+
+.cols li {
+  font-size: 8.6pt;
+  line-height: 1.38;
+  margin-bottom: 2.6pt;
+}
+
+.cols b {
+  color: #0b0d10;
+}
+
+.gapHead {
+  color: #8c3a35;
+}
+
+.pagebreak {
+  break-before: page;
+}
+
+.rules li {
+  font-size: 9pt;
+  line-height: 1.4;
+}
+
+.sheet footer {
+  margin-top: 9pt;
+  padding-top: 5pt;
+  border-top: 0.6pt solid #c9d2da;
+  font-size: 8.4pt;
+  color: #55636f;
+}
+
+.src {
+  font-size: 7.8pt;
+  color: #7b8894;
+}
+
+@media screen {
+  html,
+  body {
+    background: #eceff2 !important;
+  }
+  .sheet {
+    background: #fff;
+    padding: 16mm;
+    margin: 24px auto;
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.14);
+    max-width: 210mm;
+  }
+}
