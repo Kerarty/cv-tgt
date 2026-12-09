@@ -31,6 +31,10 @@ jobs:
         run: npm run typecheck
 
       - name: Build static export
+        # The repo name is the Pages base path. Set as env rather than read from
+        # config, so a fork with a different repo name still resolves assets.
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
         run: npm run build
 
       # The export writes to out/. A Next.js static export on a project Pages

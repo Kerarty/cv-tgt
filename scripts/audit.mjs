@@ -22,6 +22,7 @@ const dist = resolve(root, getArg('root', 'out'));
 const width = Number(getArg('w', 1440));
 const height = Number(getArg('h', 900));
 const panel = getArg('panel', null);
+const urlOverride = getArg('url', null);
 const port = 8510 + (process.pid % 300);
 
 const TYPES = {
@@ -35,7 +36,12 @@ const TYPES = {
 };
 
 const server = createServer(async (req, res) => {
-  const c = decodeURIComponent((req.url || '/').split('?')[0]);
+  let c = decodeURIComponent((req.url || '/').split('?')[0]);
+  /* When a --url prefix is given, strip it the way Pages does for a project
+     site, so the same build can be checked at both / and /cv-tgt/. */
+  if (urlOverride && c.startsWith('/' + urlOverride.replace(/^\/+|\/+$/g, ''))) {
+    c = c.replace('/' + urlOverride.replace(/^\/+|\/+$/g, ''), '') || '/';
+  }
   let p = join(dist, c === '/' ? 'index.html' : c);
   if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
   if (!existsSync(p) && existsSync(join(p, 'index.html'))) p = join(p, 'index.html');
@@ -67,7 +73,7 @@ const child = spawn(
     '--remote-debugging-port=0',
     `--user-data-dir=${profile}`,
     `--window-size=${Math.max(width, 500)},${height}`,
-    `http://127.0.0.1:${port}/`,
+    urlOverride ? `http://127.0.0.1:${port}/${urlOverride}` : `http://127.0.0.1:${port}/`,
   ],
   { stdio: ['ignore', 'ignore', 'pipe'] },
 );
@@ -270,6 +276,19 @@ const script = `(() => {
   out.headings = [...document.querySelectorAll('h1,h2,h3')].map((h) => h.tagName + ': ' + h.innerText.trim().slice(0, 40));
   out.clicks = [...document.querySelectorAll('button')].length;
 
+  /* Fonts are the failure that hides best: a missing woff2 falls back to the
+     system font and the page still looks "designed", just not as designed.
+     So report both what loaded and what the browser actually renders with. */
+  out.fontsAll = [...document.fonts].map((f) => f.family + ':' + f.status);
+  out.fontsLoaded = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family);
+  out.bodyFont = getComputedStyle(document.body).fontFamily;
+  out.headingFont = document.querySelector('h1, h2')
+    ? getComputedStyle(document.querySelector('h1, h2')).fontFamily
+    : null;
+  out.monoFont = document.querySelector('code, kbd')
+    ? getComputedStyle(document.querySelector('code, kbd')).fontFamily
+    : null;
+
   /* Boxes that were squeezed to nothing are a visual bug even when nothing
      overflows: a 12px tall card, a 0-width switch, a one-line verdict. */
   out.collapsed = [...document.querySelectorAll('button, [role=switch], [class*=verdict], [class*=finding], [class*=art]')]
@@ -300,7 +319,18 @@ const script = `(() => {
 })()`;
 
 const r = await send('Runtime.evaluate', { expression: script, returnByValue: true });
-console.log(JSON.stringify({ width, height, panel, ...r.result.value }, null, 2));
+const result = { width, height, panel, ...r.result.value };
+
+/* A missing font is a FAIL, not a note: the design is a type system, and a
+   fallback to Times New Roman is a different page. This is checked here because
+   it hid for a whole deploy behind a basePath bug. */
+const expectFonts = ['Onest', 'JetBrains Mono'];
+const missing = expectFonts.filter((f) => !(result.fontsLoaded || []).includes(f));
+if (missing.length > 0) {
+  result.FONT_FAIL = missing;
+}
+
+console.log(JSON.stringify(result, null, 2));
 
 ws.close();
 child.kill('SIGKILL');

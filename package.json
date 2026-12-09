@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "shoot": "node scripts/shoot.mjs"
+    "shoot": "node scripts/shoot.mjs",
+    "build:pages": "npm run build",
+    "audit": "node scripts/audit.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
