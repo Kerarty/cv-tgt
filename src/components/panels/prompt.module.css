@@ -1,0 +1,159 @@
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 26px 20px 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lede {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ledeText {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  max-width: 58ch;
+}
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  padding-left: 18px;
+}
+.log::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--line);
+}
+
+.turnEng,
+.turnAgent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.turnEng::before,
+.turnAgent::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.turnEng::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.turnAgent::before {
+  border-color: var(--ink-4);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.tagEng {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+.tagAgent {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-4);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+.seq {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--ink-4);
+}
+
+.said {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+.turnEng .said {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------- note */
+.note {
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: 6px;
+  margin-top: 6px;
+}
+.noteTitle {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  color: var(--ink-4);
+  margin-bottom: 6px;
+}
+.noteBody {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ empty */
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+.emptyTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+.emptyBody {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  max-width: 44ch;
+  margin: 0 auto;
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    padding: 18px 14px 50px;
+  }
+  .said {
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 759px) {
+  /* On a phone the status bar is the contact area, so the links have to be
+     real tap targets, not 16px text. */
+  .statusLink {}
+}
