@@ -290,8 +290,14 @@ const script = `(() => {
     : null;
 
   /* Boxes that were squeezed to nothing are a visual bug even when nothing
-     overflows: a 12px tall card, a 0-width switch, a one-line verdict. */
-  out.collapsed = [...document.querySelectorAll('button, [role=switch], [class*=verdict], [class*=finding], [class*=art]')]
+     overflows: a 12px tall card, a 0-width switch, a one-line verdict.
+     A class prefix is not enough to identify a box: the artefact prefix also
+     matches the caption lines inside the artefact button, which are 14px tall
+     by design and were reported as six collapsed boxes on every run. Only
+     elements that are controls, or that hold other elements, can be a
+     collapsed box. */
+  out.collapsed = [...document.querySelectorAll('button, [role=switch], [class*=verdict], [class*=finding]')]
+    .filter((el) => el.children.length > 0 || el.matches('button, [role=switch]'))
     .map((el) => {
       const r = el.getBoundingClientRect();
       return { cls: String(el.className).split(' ')[0].slice(0, 22), w: Math.round(r.width), h: Math.round(r.height), t: (el.innerText || '').trim().slice(0, 20) };
@@ -307,13 +313,34 @@ const script = `(() => {
     : null;
 
   /* The single most important element of a panel has to be inside the first
-     screen, not below the fold. */
-  const key = document.querySelector('[class*=verdict], [class*=lead], [class*=empty]');
+     screen, not below the fold. On the resume that element is the candidate's
+     name: matched on the head block, not on a generic class match, which also
+     hits the editor filename chip and would pass on the chrome alone. */
+  const key = document.querySelector(
+    '[class*=verdict], [class*=lead], [class*=empty], [class*=doc] > header',
+  );
   out.keyBox = key
     ? (() => {
         const r = key.getBoundingClientRect();
-        return { top: Math.round(r.top), bottom: Math.round(r.bottom), inFirstScreen: r.bottom <= innerHeight };
+        return {
+          text: (key.textContent || '').trim().slice(0, 40),
+          top: Math.round(r.top),
+          bottom: Math.round(r.bottom),
+          inFirstScreen: r.bottom <= innerHeight,
+        };
       })()
+    : null;
+
+  /* A resume has to name its subject on screen, not only in a screen-reader
+     h1. Checked as data because a missing name is exactly the defect that is
+     invisible in a screenshot review — the page still "looks designed". */
+  const visibleName = [...document.querySelectorAll('h1,h2')].find((h) => {
+    if (h.classList.contains('sr-only')) return false;
+    const r = h.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.top >= 0 && r.top < innerHeight;
+  });
+  out.visibleName = visibleName
+    ? { text: visibleName.textContent.trim().slice(0, 60), tag: visibleName.tagName }
     : null;
   return out;
 })()`;
@@ -328,6 +355,20 @@ const expectFonts = ['Onest', 'JetBrains Mono'];
 const missing = expectFonts.filter((f) => !(result.fontsLoaded || []).includes(f));
 if (missing.length > 0) {
   result.FONT_FAIL = missing;
+}
+
+/* A resume without a visible name is not a resume. This was the actual defect
+   on the first version: the h1 carried the name but was `sr-only`, so a
+   recruiter saw a toolbar and a file tree. Hard fail, same as a missing font —
+   a regression here must not depend on someone looking at a screenshot. */
+if (panel === null && !result.visibleName) {
+  result.NAME_FAIL = 'no visible h1/h2 with the candidate name in the first screen';
+}
+
+/* Same for the document sheet itself: a resume screen that shows only the
+   editor chrome has lost its subject even if the name happens to render. */
+if (panel === null && result.visibleName && result.keyBox && !result.keyBox.inFirstScreen) {
+  result.NAME_FAIL = 'name rendered below the fold';
 }
 
 console.log(JSON.stringify(result, null, 2));

@@ -113,13 +113,26 @@ const clickTab = (name) =>
   ev(`(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()===${JSON.stringify(name)});if(!b)return false;b.click();return true})()`);
 
 const panelLens = {};
-for (const t of ['Дифф', 'Гейт', 'Промпт', 'Соответствие']) {
+for (const t of ['Резюме', 'Дифф', 'Гейт', 'Промпт', 'Соответствие']) {
   await clickTab(t);
   await new Promise((r) => setTimeout(r, 400));
   panelLens[t] = await ev("document.querySelector('main').innerText.length");
 }
 out.panels = panelLens;
-out.panelsDistinct = new Set(Object.values(panelLens)).size === 4;
+out.panelsDistinct = new Set(Object.values(panelLens)).size === 5;
+
+/* The resume is the first screen, so the deployed page has to show the name
+   before anything is clicked. This is the check that would have caught the
+   sr-only h1: the page rendered, the fonts loaded, and the candidate was
+   invisible. */
+out.visibleName = await ev(`(()=>{
+  const h=[...document.querySelectorAll('h1,h2')].find(x=>{
+    if(x.classList.contains('sr-only'))return false;
+    const r=x.getBoundingClientRect();
+    return r.width>0&&r.height>0&&r.top>=0&&r.top<innerHeight;
+  });
+  return h?h.innerText.trim().slice(0,60):null;
+})()`);
 
 await clickTab('Гейт');
 await new Promise((r) => setTimeout(r, 350));
