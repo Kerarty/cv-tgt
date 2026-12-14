@@ -194,23 +194,30 @@ export function Shell() {
             })}
           </ul>
 
-          <div className={s.explorerHead}>
-            <span>ФАЙЛЫ</span>
-            <span className={s.explorerNum}>{project.files.length}</span>
-          </div>
-          <ul className={s.fileTree}>
-            {project.files.map((f) => {
-              const leaf = !f.endsWith('/');
-              return (
-                <li key={f} className={leaf ? s.file : s.folder}>
-                  <span className={s.fileIcon} aria-hidden="true">
-                    {leaf ? '·' : '▾'}
-                  </span>
-                  {f}
-                </li>
-              );
-            })}
-          </ul>
+          {/* The file tree belongs to a selected project. On the resume screen
+              no project is being read, and the tree only put a column of
+              unrelated filenames next to the person's name. */}
+          {panel !== 'readme' && (
+            <>
+              <div className={s.explorerHead}>
+                <span>ФАЙЛЫ</span>
+                <span className={s.explorerNum}>{project.files.length}</span>
+              </div>
+              <ul className={s.fileTree}>
+                {project.files.map((f) => {
+                  const leaf = !f.endsWith('/');
+                  return (
+                    <li key={f} className={leaf ? s.file : s.folder}>
+                      <span className={s.fileIcon} aria-hidden="true">
+                        {leaf ? '·' : '▾'}
+                      </span>
+                      {f}
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
 
           <div className={s.explorerFoot}>
             <span className={s.branchDot} aria-hidden="true" />

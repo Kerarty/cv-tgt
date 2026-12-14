@@ -169,6 +169,10 @@ const script = `(() => {
     .filter((el) => {
       const t = (el.innerText || '').trim();
       if (!t) return false;
+      /* A separator dot is decoration, not text: it carries no information and
+         is already hidden from assistive tech. Failing it on contrast asks the
+         designer to darken a glyph that only exists to space two links. */
+      if (el.getAttribute('aria-hidden') === 'true') return false;
       if (el.children.length > 0 && !['A','BUTTON','TD','TH','LI','SPAN'].includes(el.tagName)) return false;
       const r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0;

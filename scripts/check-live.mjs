@@ -139,6 +139,24 @@ for (const t of ['Резюме', 'Дифф', 'Гейт', 'Промпт', 'Соо
 out.panels = panelLens;
 out.panelsDistinct = new Set(Object.values(panelLens)).size === 5;
 
+/* The evidence links inside the resume have to open the project of their own
+   row. A link without the project id would show whichever project the tree
+   had selected, and that reads as working until someone checks the filename. */
+await clickTab('Резюме');
+await new Promise((r) => setTimeout(r, 350));
+out.evidenceLink = await ev(`(()=>{
+  const items=[...document.querySelectorAll('article li')].filter(li=>li.querySelector('h4'));
+  const salon=items.find(li=>li.querySelector('h4').innerText.includes('SALON'));
+  if(!salon)return {found:false};
+  const btn=[...salon.querySelectorAll('button')].find(b=>b.innerText.trim()==='Правка');
+  if(!btn)return {found:true,button:false};
+  btn.click();
+  return {found:true,button:true};
+})()`);
+await new Promise((r) => setTimeout(r, 400));
+out.evidenceLink.file = await ev("(document.querySelector('[class*=filename]')||{}).innerText");
+out.evidenceLink.correct = out.evidenceLink.file === 'src/dao/AppointmentDao.java';
+
 await clickTab('Гейт');
 await new Promise((r) => setTimeout(r, 350));
 out.gate = await ev(`(()=>{

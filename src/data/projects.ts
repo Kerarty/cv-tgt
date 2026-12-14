@@ -71,8 +71,8 @@ export const PROJECTS: readonly Project[] = [
     name: 'playble-ads',
     kind: 'SDK · монорепо · 3 артефакта',
     stack: ['TypeScript', 'Vite', 'Vitest', 'PixiJS', 'GitHub Actions'],
-    what: 'Движко-независимый SDK для HTML5 playable-рекламы: рантайм, адаптеры под рекламные сети, движок и проверка собранного файла против опубликованных требований площадок.',
-    fact: '194 теста в 10 файлах · 7 415 строк TypeScript · гейт сборки на каждом пуше',
+    what: 'Набор инструментов для игровой рекламы, которая открывается внутри другого приложения. Работает в любом игровом движке, поддерживает несколько рекламных сетей, а каждый собранный файл проверяется против требований площадки до отправки.',
+    fact: '194 теста в 10 файлах · 7 415 строк TypeScript · сборка проверяется при каждом изменении кода',
     files: [
       'packages/core/',
       'packages/adapters/',
@@ -172,7 +172,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     links: [
       { label: 'keRarty/playble-ads', href: 'https://github.com/Kerarty/playble-ads' },
-      { label: 'Демо-юнит', href: 'https://kerarty.github.io/splash-kitty-playable-ad/' },
+      { label: 'Демо в браузере', href: 'https://kerarty.github.io/splash-kitty-playable-ad/' },
     ],
   },
 
@@ -182,8 +182,8 @@ export const PROJECTS: readonly Project[] = [
     name: 'procura / harness',
     kind: 'Разбор чужого проекта · процесс для ИИ',
     stack: ['Python', 'Claude Code', 'OpenCode', 'хуки', 'субагенты'],
-    what: 'Разбор обезличенного харнесса: правила для агентов, порядок работы до MR, субагенты, хуки. Задача была найти, где процесс имитирует контроль, и предложить починку.',
-    fact: '22 правила · 5 главных проблем · замер: ревьюер на младшей модели пропустил 7 из 9 дефектов',
+    what: 'Разбор чужого проекта: как в нём организована работа ИИ-ассистентов. Задача была найти места, где контроль только выглядит контролем, и предложить починку.',
+    fact: '22 правила · 5 главных проблем со ссылками на строки · замер: ревьюер на младшей модели пропустил 7 из 9 дефектов',
     files: [
       'harness/RULES.md',
       'harness/CONSTITUTION.md',
@@ -271,7 +271,7 @@ export const PROJECTS: readonly Project[] = [
     name: 'SALON',
     kind: 'Курсовая · клиент-сервер · Java',
     stack: ['Java', 'JavaFX', 'MySQL', 'JDBC', 'JUnit 5', 'Mockito'],
-    what: 'Учётная система парикмахерской: три роли, многопоточный TCP-сервер, DAO поверх MySQL, транзакции и агрегированные отчёты. Защищена в 2025.',
+    what: 'Программа учёта для парикмахерской: три роли пользователей, общий сервер, база данных, транзакции и отчёты. Защищена в 2025 году.',
     fact: '9 сущностей · 3 роли · JUnit 5 и Mockito · защита 2025',
     files: ['src/server/', 'src/dao/', 'src/model/', 'src/ui/', 'sql/schema.sql', 'README.md'],
     diff: {
@@ -484,9 +484,11 @@ export const CONTACTS = {
  * know who this is, what they can do, and what to check, in that order.
  * ------------------------------------------------------------------------- */
 
-/** Three or four lines at the top of the resume, not a personality sketch. */
+/** Three or four short sentences at the top of the resume: who, what, what for.
+ *  No tool names in the first line — a recruiter has to recognise the person
+ *  before meeting the stack. */
 export const SUMMARY =
-  'Студент 4 курса БГУИР, выпуск 2027. Пишу на TypeScript и Java, собираю продукты с ИИ-ассистентами и проверяю результат до того, как он уходит людям: тесты, гейт сборки, прогон собранного юнита в симуляторе контейнера. Довёл SDK для playable-рекламы до v1.0.0: 194 теста, три артефакта сборки, отказ сборки при нарушении требований рекламной сети. Ищу первую постоянную работу, где продукт нужно доводить до релиза.';
+  'Студент 4 курса БГУИР, выпуск 2027. Пишу на TypeScript и Java, собираю продукты с ИИ-ассистентами и проверяю их результат до того, как он уходит людям. Довёл набор инструментов для игровой рекламы до версии 1.0: 194 теста, три файла сборки, сборка останавливается при нарушении требований рекламной сети. Ищу первую постоянную работу, где продукт нужно доводить до релиза.';
 
 export interface SkillGroup {
   readonly label: string;
@@ -498,28 +500,28 @@ export interface SkillGroup {
 
 export const SKILLS: readonly SkillGroup[] = [
   {
-    label: 'Языки',
+    label: 'Языки программирования',
     items: 'TypeScript, Java, Python, SQL, HTML и CSS',
     inProduct: true,
   },
   {
-    label: 'Фронтенд',
+    label: 'Интерфейсы',
     items: 'React, Next.js со статическим экспортом, вёрстка без UI-библиотек',
     inProduct: true,
   },
   {
-    label: 'Бэкенд и данные',
+    label: 'Сервер и база данных',
     items: 'JDBC, MySQL, SQLite, SQL с окнами и CTE, многопоточный TCP-сервер',
     inProduct: true,
   },
   {
     label: 'Тесты и сборка',
-    items: 'Vitest, JUnit 5, Mockito, Vite, GitHub Actions на каждый пуш',
+    items: 'Vitest, JUnit 5, Mockito, Vite, GitHub Actions при каждом изменении кода',
     inProduct: true,
   },
   {
     label: 'ИИ-инструменты',
-    items: 'Claude Code, OpenAI Codex, OpenCode: субагенты, хуки, правила, разбор чужого харнесса',
+    items: 'Claude Code, OpenAI Codex, OpenCode: субагенты, хуки, правила, разбор чужого проекта',
     inProduct: true,
   },
   {
@@ -534,4 +536,4 @@ export const SKILLS: readonly SkillGroup[] = [
  * survives to the interview and then collapses costs more than the gap itself.
  */
 export const NOT_DONE =
-  'Мобильную сборку, подпись и публикацию в TestFlight, App Store, Google Play и AppGallery я не делал. С React Admin и Capacitor не работал. Sentry, Prometheus и Jenkins знаю по документации, в продукте не подключал.';
+  'Мобильные сборки, подпись и публикацию в TestFlight, App Store, Google Play и AppGallery не делал. С React Admin и Capacitor не работал. Sentry, Prometheus и Jenkins знаю по документации, в работе не подключал.';
