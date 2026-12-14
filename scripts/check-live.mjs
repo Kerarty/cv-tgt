@@ -107,6 +107,24 @@ const out = {
   hasHScroll: await ev('document.documentElement.scrollWidth > innerWidth + 1'),
 };
 
+/* The resume is the first screen, so the deployed page has to show the name
+   before anything is clicked. This is the check that would have caught the
+   sr-only h1: the page rendered, the fonts loaded, and the candidate was
+   invisible.
+
+   It runs before the tab sweep on purpose. Read after it, the "visible name"
+   was the heading of whichever panel the loop had left open — it passed by
+   reporting "Требования ТГТ к Product Builder", a heading that proves nothing
+   about who the candidate is. */
+out.visibleName = await ev(`(()=>{
+  const h=[...document.querySelectorAll('h1,h2')].find(x=>{
+    if(x.classList.contains('sr-only'))return false;
+    const r=x.getBoundingClientRect();
+    return r.width>0&&r.height>0&&r.top>=0&&r.top<innerHeight;
+  });
+  return h?h.innerText.trim().slice(0,60):null;
+})()`);
+
 /* Every panel must render its own content: identical lengths mean the tabs do
    not switch, which is what a broken JS bundle looks like. */
 const clickTab = (name) =>
@@ -120,19 +138,6 @@ for (const t of ['Резюме', 'Дифф', 'Гейт', 'Промпт', 'Соо
 }
 out.panels = panelLens;
 out.panelsDistinct = new Set(Object.values(panelLens)).size === 5;
-
-/* The resume is the first screen, so the deployed page has to show the name
-   before anything is clicked. This is the check that would have caught the
-   sr-only h1: the page rendered, the fonts loaded, and the candidate was
-   invisible. */
-out.visibleName = await ev(`(()=>{
-  const h=[...document.querySelectorAll('h1,h2')].find(x=>{
-    if(x.classList.contains('sr-only'))return false;
-    const r=x.getBoundingClientRect();
-    return r.width>0&&r.height>0&&r.top>=0&&r.top<innerHeight;
-  });
-  return h?h.innerText.trim().slice(0,60):null;
-})()`);
 
 await clickTab('Гейт');
 await new Promise((r) => setTimeout(r, 350));
