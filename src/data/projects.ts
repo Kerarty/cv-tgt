@@ -471,10 +471,67 @@ export const REQUIREMENTS: readonly Requirement[] = [
 
 export const CONTACTS = {
   name: 'Кукар Ярослав Михайлович',
-  role: 'Product Builder · инженер, который доводит продукт до релиза с ИИ',
+  role: 'Product Builder · разработка продуктов с использованием ИИ',
   city: 'Минск',
   email: 'kukar.yar@gmail.com',
   telegram: 'https://t.me/Kerarty',
   github: 'https://github.com/Kerarty',
   education: 'БГУИР, ФИТУ, кафедра вычислительных методов и программирования, выпуск 2027',
 } as const;
+
+/* ---------------------------------------------------------------------------
+ * Resume copy. Written for the person who opens the link cold: they need to
+ * know who this is, what they can do, and what to check, in that order.
+ * ------------------------------------------------------------------------- */
+
+/** Three or four lines at the top of the resume, not a personality sketch. */
+export const SUMMARY =
+  'Студент 4 курса БГУИР, выпуск 2027. Пишу на TypeScript и Java, собираю продукты с ИИ-ассистентами и проверяю результат до того, как он уходит людям: тесты, гейт сборки, прогон собранного юнита в симуляторе контейнера. Довёл SDK для playable-рекламы до v1.0.0: 194 теста, три артефакта сборки, отказ сборки при нарушении требований рекламной сети. Ищу первую постоянную работу, где продукт нужно доводить до релиза.';
+
+export interface SkillGroup {
+  readonly label: string;
+  /** Comma-separated on purpose: a resume line, not a chip wall. */
+  readonly items: string;
+  /** `true` when the skill was used in a product, `false` when only in study. */
+  readonly inProduct: boolean;
+}
+
+export const SKILLS: readonly SkillGroup[] = [
+  {
+    label: 'Языки',
+    items: 'TypeScript, Java, Python, SQL, HTML и CSS',
+    inProduct: true,
+  },
+  {
+    label: 'Фронтенд',
+    items: 'React, Next.js со статическим экспортом, вёрстка без UI-библиотек',
+    inProduct: true,
+  },
+  {
+    label: 'Бэкенд и данные',
+    items: 'JDBC, MySQL, SQLite, SQL с окнами и CTE, многопоточный TCP-сервер',
+    inProduct: true,
+  },
+  {
+    label: 'Тесты и сборка',
+    items: 'Vitest, JUnit 5, Mockito, Vite, GitHub Actions на каждый пуш',
+    inProduct: true,
+  },
+  {
+    label: 'ИИ-инструменты',
+    items: 'Claude Code, OpenAI Codex, OpenCode: субагенты, хуки, правила, разбор чужого харнесса',
+    inProduct: true,
+  },
+  {
+    label: 'Только в учёбе',
+    items: 'Docker и Docker Compose, PostgreSQL, администрирование Linux, JavaFX',
+    inProduct: false,
+  },
+];
+
+/**
+ * Named gaps. They belong on a resume aimed at an honest team: a claim that
+ * survives to the interview and then collapses costs more than the gap itself.
+ */
+export const NOT_DONE =
+  'Мобильную сборку, подпись и публикацию в TestFlight, App Store, Google Play и AppGallery я не делал. С React Admin и Capacitor не работал. Sentry, Prometheus и Jenkins знаю по документации, в продукте не подключал.';

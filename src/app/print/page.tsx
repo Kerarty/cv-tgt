@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PROJECTS, REQUIREMENTS, CONTACTS } from '@/data/projects';
+import { PROJECTS, REQUIREMENTS, CONTACTS, SKILLS, SUMMARY, NOT_DONE } from '@/data/projects';
 import './print.css';
 
 export const metadata: Metadata = {
@@ -11,32 +11,27 @@ const S = REQUIREMENTS.filter((r) => r.state === 'covered');
 const P = REQUIREMENTS.filter((r) => r.state === 'partial');
 const G = REQUIREMENTS.filter((r) => r.state === 'gap');
 
+/**
+ * The sheet a recruiter prints or forwards. It carries the same facts as the
+ * web resume, in the order a printed resume expects: who, what, where to check.
+ * The interactive page adds the diffs and the gate runs; this one has to stand
+ * alone on paper, so nothing here points at a hover or a click.
+ */
 export default function PrintPage() {
   return (
     <article className="sheet">
       <header className="head">
-        <div>
-          <h1>{CONTACTS.name}</h1>
-          <p className="role">Product Builder · разработка продуктов с ИИ</p>
-          <p className="meta">
-            {CONTACTS.city} · <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a> ·
-            t.me/Kerarty · github.com/Kerarty
-          </p>
-        </div>
+        <h1>{CONTACTS.name}</h1>
+        <p className="role">Product Builder · разработка продуктов с использованием ИИ</p>
+        <p className="meta">
+          {CONTACTS.city} · <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a> ·
+          t.me/Kerarty · github.com/Kerarty
+        </p>
       </header>
 
       <section>
-        <h2>Кто и зачем</h2>
-        <p>
-          Собираю продукты с ИИ-ассистентами и отвечаю за результат: читаю чужой код до того, как
-          его править, ставлю задачи агентам и проверяю то, что они вернули. Опыт программирования
-          — обязательное требование вакансии — подтверждается не словами, а репозиториями ниже.
-        </p>
-        <p className="note">
-          Ни одного придуманного числа: 194 теста — вывод поиска по исходникам, 684,8 КБ — размер
-          собранного файла, «7 из 9» — замер из разобранного чужого харнесса. Где проверить нечем,
-          это названо пробелом, а не опытом.
-        </p>
+        <h2>Коротко</h2>
+        <p>{SUMMARY}</p>
       </section>
 
       <section>
@@ -52,14 +47,27 @@ export default function PrintPage() {
             </p>
             <p className="stack">{p.stack.join(' · ')}</p>
             {p.links.length > 0 && (
-              <p className="stack">
-                {p.links.map((l) => (
-                  <span key={l.href}>{l.href} </span>
-                ))}
-              </p>
+              <p className="stack">{p.links.map((l) => l.href).join(' · ')}</p>
             )}
           </div>
         ))}
+      </section>
+
+      <section>
+        <h2>Навыки</h2>
+        {SKILLS.map((g) => (
+          <p key={g.label} className="skill">
+            <b>{g.label}:</b> {g.items}
+          </p>
+        ))}
+      </section>
+
+      <section>
+        <h2>Образование</h2>
+        <p>
+          <b>БГУИР</b>, факультет информационных технологий и управления, кафедра
+          вычислительных методов и программирования. Выпуск 2027.
+        </p>
       </section>
 
       <section className="pagebreak">
@@ -94,44 +102,18 @@ export default function PrintPage() {
             </ul>
           </div>
         </div>
-      </section>
-
-      <section>
-        <h2>Как я работаю с ИИ</h2>
-        <ul className="rules">
-          <li>
-            <b>Задача ставится до кода.</b> Промпт — требование, а не просьба: что должно
-            измениться и какой тест это докажет.
-          </li>
-          <li>
-            <b>Результат проверяет машина.</b> «Готово» без зелёного гейта ничего не значит. В
-            разобранном харнессе гейт печатал ошибку и возвращал 0 — то есть разрешал влить всё.
-          </li>
-          <li>
-            <b>Слабый ревьюер хуже отсутствия ревью.</b> Замер: ревьюер на младшей модели пропустил
-            7 из 9 заложенных дефектов.
-          </li>
-          <li>
-            <b>Структурная причина важнее частного случая.</b> Слияние съедает два блока и рождает
-            один — значит пары кончаются всегда. Починка сделала инвариант явным и проверяемым.
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Что это значит на практике</h2>
-        <p>
-          Пробелы выше — не оговорка на всякий случай, а граница: первый месяц уходит на подпись и
-          публикацию мобильных сборок, React Admin и Spring Boot в промышленном проекте. Зато
-          приёмку чужого кода, гейты вместо доверия к отчёту агента и доведение продукта до
-          релиза я делал руками, и это проверяется по репозиториям.
+        <p className="note">
+          <b>Чего не делал:</b> {NOT_DONE}
         </p>
       </section>
 
       <footer>
-        <p>{CONTACTS.name} · {CONTACTS.education}</p>
+        <p>
+          {CONTACTS.name} · {CONTACTS.education}
+        </p>
         <p className="src">
-          Интерактивная версия с диффами, гейтами и промптами — по запросу.
+          Интерактивная версия с настоящими диффами, прогонами гейта и логом задач:
+          kerarty.github.io/cv-tgt
         </p>
       </footer>
     </article>

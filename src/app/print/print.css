@@ -131,6 +131,15 @@ body {
   margin-bottom: 1pt !important;
 }
 
+.skill {
+  font-size: 8.8pt;
+  margin-bottom: 2pt !important;
+}
+
+.skill i {
+  color: #6b7885;
+}
+
 .cols {
   display: grid;
   grid-template-columns: 1fr 1fr;

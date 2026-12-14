@@ -7,12 +7,17 @@ import { DiffPanel } from './panels/DiffPanel';
 import { GatePanel } from './panels/GatePanel';
 import { PromptPanel } from './panels/PromptPanel';
 import { FitPanel } from './panels/FitPanel';
-import { WelcomePanel } from './panels/WelcomePanel';
+import { ResumePanel } from './panels/ResumePanel';
 
 type PanelId = 'readme' | 'diff' | 'gate' | 'prompt' | 'fit';
 
+/**
+ * Panels in the order a stranger needs them: who is this, then the evidence.
+ * `readme` stays as the internal id for the resume panel — renaming it would
+ * churn the command palette keys and the audit scripts that click by label.
+ */
 const PANELS: readonly { id: PanelId; label: string; file: string }[] = [
-  { id: 'readme', label: 'README.md', file: 'README.md' },
+  { id: 'readme', label: 'Резюме', file: 'резюме' },
   { id: 'diff', label: 'Дифф', file: 'diff' },
   { id: 'gate', label: 'Гейт', file: 'gate' },
   { id: 'prompt', label: 'Промпт', file: 'prompt' },
@@ -26,6 +31,12 @@ const COUNT = {
   gap: REQUIREMENTS.filter((r) => r.state === 'gap').length,
   total: REQUIREMENTS.length,
 };
+
+/* A plain <a href> is not rewritten by basePath, so the prefix is added here.
+   Without it the link 404s on the project Pages site and appears to work
+   locally, which is the exact failure the fonts had. */
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const PDF_HREF = `${BASE}/resume.pdf`;
 
 export function Shell() {
   const [projectId, setProjectId] = useState<string>(PROJECTS[0]!.id);
@@ -79,11 +90,12 @@ export function Shell() {
         Перейти к содержимому
       </a>
 
-      {/* One h1 for the document: the person and the role. The panels below are
-          h2, their subsections h3, so a screen reader gets a real outline
-          instead of eleven equal-weight headings. */}
+      {/* One h1 for the document: the person and the role. The resume panel's
+          name is h2 so the outline stays single-h1, but the h1 itself is now
+          visible in the editor header instead of being screen-reader only —
+          a page whose subject cannot be named at a glance is not a resume. */}
       <h1 className="sr-only">
-        Кукар Ярослав Михайлович — Product Builder, рабочая среда с четырьмя проектами
+        {CONTACTS.name} — Product Builder, разработка продуктов с использованием ИИ
       </h1>
 
       {/* ---------------------------------------------------------------- top */}
@@ -148,7 +160,7 @@ export function Shell() {
         </div>
       </header>
 
-      <div className={s.body}>
+      <div className={panel === 'readme' ? `${s.body} ${s.bodyDoc}` : s.body}>
         {/* ---------------------------------------------------------- explorer */}
         <aside
           id="explorer"
@@ -221,7 +233,7 @@ export function Shell() {
           <div className={s.editorHead}>
             <span className={s.filename}>
               {panel === 'readme'
-                ? 'README.md'
+                ? 'Резюме'
                 : panel === 'diff'
                   ? project.diff.file
                   : panel === 'gate'
@@ -237,14 +249,21 @@ export function Shell() {
                 {isMerged && <span className={s.mergedTag}>принято</span>}
               </span>
             )}
+            {panel === 'readme' && (
+              <a className={s.pdfLink} href={PDF_HREF} download>
+                Скачать PDF
+              </a>
+            )}
           </div>
 
           <div className={s.scroll}>
             {panel === 'readme' && (
-              <WelcomePanel
-                onOpen={(p) => setPanel(p)}
-                onProject={openProject}
-                project={project}
+              <ResumePanel
+                onEvidence={(id, p) => {
+                  openProject(id);
+                  setPanel(p);
+                }}
+                onFit={() => setPanel('fit')}
               />
             )}
 
